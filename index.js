@@ -4,6 +4,15 @@ const db = require('ep_etherpad-lite/node/db/DB');
 const fs = require('fs').promises;
 const settings = require('ep_etherpad-lite/node/utils/Settings');
 
+// The pad id and email come from the request URL or the database, so escape
+// them before they go into the HTML response.
+const escapeHtml = (s) => String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+
 exports.registerRoute = (hookName, args, callback) => {
   // Catching (un)subscribe addresses
   const handle = async (req, res) => {
@@ -160,10 +169,12 @@ const sendContent = async (res, args, action, padId, padURL, resultDb) => {
   console.debug(
       'starting sendContent: args ->', action, ' / ', padId, ' / ', padURL, ' / ', resultDb);
   let actionMsg;
+  const email = escapeHtml(resultDb.email);
+  const pad = escapeHtml(padId);
   if (action === 'subscribe') {
-    actionMsg = `Subscribing '${resultDb.email}' to pad ${padId}`;
+    actionMsg = `Subscribing '${email}' to pad ${pad}`;
   } else {
-    actionMsg = `Unsubscribing '${resultDb.email}' from pad ${padId}`;
+    actionMsg = `Unsubscribing '${email}' from pad ${pad}`;
   }
   let msgCause, resultMsg, classResult;
 
@@ -193,11 +204,12 @@ const sendContent = async (res, args, action, padId, padURL, resultDb) => {
 
   args.content = await fs.readFile(`${__dirname}/templates/response.ejs`, 'utf-8');
   args.content = args.content
-      .replace(/<%action%>/, actionMsg)
-      .replace(/<%classResult%>/, classResult)
-      .replace(/<%result%>/, resultMsg)
-      .replace(/<%explanation%>/, msgCause)
-      .replace(/<%padUrl%>/g, padURL);
+      // Function replacers so `$&`, `$'` etc. in the values are not expanded.
+      .replace(/<%action%>/, () => actionMsg)
+      .replace(/<%classResult%>/, () => classResult)
+      .replace(/<%result%>/, () => resultMsg)
+      .replace(/<%explanation%>/, () => msgCause)
+      .replace(/<%padUrl%>/g, () => escapeHtml(padURL));
 
   res.contentType('text/html; charset=utf-8');
   res.send(args.content); // Send it to the requester*/
