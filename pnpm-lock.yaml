@@ -13,8 +13,8 @@ importers:
   .:
     dependencies:
       emailjs:
-        specifier: 6.0.0
-        version: 6.0.0(typescript@6.0.3)
+        specifier: 6.1.0
+        version: 6.1.0(typescript@6.0.3)
       validator:
         specifier: 13.15.35
         version: 13.15.35
@@ -427,8 +427,8 @@ packages:
     resolution: {integrity: sha512-KIN/nDJBQRcXw0MLVhZE9iQHmG68qAVIBg9CqmUYjmQIhgij9U5MFvrqkUL5FbtyyzZuOeOt0zdeRe4UY7ct+A==}
     engines: {node: '>= 0.4'}
 
-  emailjs@6.0.0:
-    resolution: {integrity: sha512-OIdxcyYdZBn/LClS9lay+AlBfNhSDoW/Z+2oL+S3pyCniRjjkxZcOUWVDIFgIwjiF9bGaX1KdFf6dnTIsfMDJw==}
+  emailjs@6.1.0:
+    resolution: {integrity: sha512-4PPvKwYiIUM0fhSXPpcETkE80Op5U2Iq++xGR/3qzW+TCJ0PndDdogvq5NLXOOix1Bjzhs6azkqUZkV9wLAC9g==}
     engines: {node: '>=18'}
     peerDependencies:
       typescript: '>=5.0.0'
@@ -1672,7 +1672,7 @@ snapshots:
       es-errors: 1.3.0
       gopd: 1.2.0
 
-  emailjs@6.0.0(typescript@6.0.3):
+  emailjs@6.1.0(typescript@6.0.3):
     optionalDependencies:
       typescript: 6.0.3
 
